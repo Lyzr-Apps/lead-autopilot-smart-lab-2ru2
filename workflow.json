@@ -1,0 +1,72 @@
+{
+  "name": "LeadFlow",
+  "description": "Automates personalized lead outreach and follow-up email sequences using a hybrid manager-subagent and independent agent pattern.",
+  "pattern": "hybrid_manager_subagent_independent",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Lead Details Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Outreach Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "69a019789f922f4da1a06b83",
+      "is_manager": true,
+      "managed_agents": ["69a01967a2c9d4f61dfacfe8", "69a019688b888baee3576cab"]
+    },
+    {
+      "id": "research_agent",
+      "type": "Agent",
+      "label": "Lead Research Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a01967a2c9d4f61dfacfe8",
+      "is_subagent": true,
+      "parent_manager": "69a019789f922f4da1a06b83"
+    },
+    {
+      "id": "drafting_agent",
+      "type": "Agent",
+      "label": "Email Drafting Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a019688b888baee3576cab",
+      "is_subagent": true,
+      "parent_manager": "69a019789f922f4da1a06b83"
+    },
+    {
+      "id": "sender_agent",
+      "type": "Agent",
+      "label": "Email Sender Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a019a68b888baee3576cb3",
+      "is_independent": true
+    },
+    {
+      "id": "followup_agent",
+      "type": "Agent",
+      "label": "Follow-Up Reminder Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a019a79f922f4da1a06b89",
+      "is_independent": true,
+      "has_schedule": true,
+      "schedule_id": "69a019ad25d4d77f732e4c0f"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "manager_agent" },
+    { "source": "manager_agent", "target": "research_agent" },
+    { "source": "manager_agent", "target": "drafting_agent" },
+    { "source": "manager_agent", "target": "sender_agent" },
+    { "source": "manager_agent", "target": "output_node" },
+    { "source": "followup_agent", "target": "output_node" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "agent_name": "Outreach Coordinator",
+  "agent_id": "69a019789f922f4da1a06b83",
+  "description": "Coordinates lead research and email drafting, aggregates enriched context with personalized draft for user review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "research_summary": "string",
+    "subject_line": "string",
+    "email_body": "string",
+    "personalization_notes": "string",
+    "key_talking_points": "string"
+  },
+  "example_response": {
+    "research_summary": "sample string",
+    "subject_line": "sample string",
+    "email_body": "sample string",
+    "personalization_notes": "sample string",
+    "key_talking_points": "sample string"
+  }
+}

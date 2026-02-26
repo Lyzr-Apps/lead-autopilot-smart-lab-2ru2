@@ -1,0 +1,20 @@
+{
+  "agent_name": "Follow-Up Reminder Agent",
+  "agent_id": "69a019a79f922f4da1a06b89",
+  "description": "Checks for leads with no response after configurable days, drafts follow-up emails, and queues them for user approval",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "leads_checked": "string",
+    "follow_ups_needed": "string",
+    "follow_up_drafts": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "leads_checked": "sample string",
+    "follow_ups_needed": "sample string",
+    "follow_up_drafts": "sample string",
+    "summary": "sample string"
+  }
+}

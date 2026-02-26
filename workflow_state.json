@@ -1,0 +1,66 @@
+{
+  "app_name": "LeadFlow",
+  "pattern": "hybrid_manager_subagent_independent",
+  "created_at": "2026-02-26T10:00:13Z",
+  "agents": {
+    "lead_research_agent": {
+      "agent_id": "69a01967a2c9d4f61dfacfe8",
+      "name": "Lead Research Agent",
+      "role": "sub_agent",
+      "parent_manager": "69a019789f922f4da1a06b83",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "tools": [],
+      "response_schema": "response_schemas/lead_research_agent_response.json"
+    },
+    "email_drafting_agent": {
+      "agent_id": "69a019688b888baee3576cab",
+      "name": "Email Drafting Agent",
+      "role": "sub_agent",
+      "parent_manager": "69a019789f922f4da1a06b83",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "response_schema": "response_schemas/email_drafting_agent_response.json"
+    },
+    "outreach_coordinator": {
+      "agent_id": "69a019789f922f4da1a06b83",
+      "name": "Outreach Coordinator",
+      "role": "manager",
+      "managed_agents": ["69a01967a2c9d4f61dfacfe8", "69a019688b888baee3576cab"],
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": [],
+      "response_schema": "response_schemas/outreach_coordinator_response.json"
+    },
+    "email_sender_agent": {
+      "agent_id": "69a019a68b888baee3576cb3",
+      "name": "Email Sender Agent",
+      "role": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema": "response_schemas/email_sender_agent_response.json"
+    },
+    "follow_up_reminder_agent": {
+      "agent_id": "69a019a79f922f4da1a06b89",
+      "name": "Follow-Up Reminder Agent",
+      "role": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_FETCH_EMAILS"],
+      "response_schema": "response_schemas/follow_up_reminder_agent_response.json"
+    }
+  },
+  "schedules": {
+    "follow_up_daily": {
+      "schedule_id": "69a019ad25d4d77f732e4c0f",
+      "agent_id": "69a019a79f922f4da1a06b89",
+      "agent_name": "Follow-Up Reminder Agent",
+      "cron_expression": "0 9 * * *",
+      "timezone": "UTC",
+      "description": "Daily at 9:00 AM UTC - checks leads for non-responses and drafts follow-ups",
+      "is_active": false
+    }
+  }
+}

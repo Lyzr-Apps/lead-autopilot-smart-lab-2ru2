@@ -1,0 +1,22 @@
+{
+  "agent_name": "Email Sender Agent",
+  "agent_id": "69a019a68b888baee3576cb3",
+  "description": "Sends approved outreach and follow-up emails to leads via Gmail",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "recipient_email": "string",
+    "subject": "string",
+    "sent_at": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "recipient_email": "sample string",
+    "subject": "sample string",
+    "sent_at": "sample string",
+    "message": "sample string"
+  }
+}
